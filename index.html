@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Pacific Navigation & Voyaging | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #2c6e5c;
+            --accent-light: #e0f0ea;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .reading-section {
+            width: 50%;
+            background: #fff;
+            overflow-y: auto;
+            padding: 1.6rem 1.8rem;
+            border-right: 1px solid var(--border-light);
+            box-shadow: 2px 0 12px rgba(0,0,0,0.02);
+        }
+        .quiz-section {
+            width: 50%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 1.6rem 1.5rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.2rem;
+            letter-spacing: -0.2px;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #1e5f7a;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-bottom: 1rem;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 0.8rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #2c5a6e;
+        }
+        p {
+            font-family: 'Merriweather', serif;
+            font-size: 0.75rem;
+            line-height: 1.65;
+            margin-bottom: 0.9rem;
+            text-align: justify;
+        }
+        .quiz-card {
+            background: var(--quiz-bg);
+            border-radius: 22px;
+            margin-bottom: 24px;
+            padding: 1.1rem 1.3rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            color: #1f3e48;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+        .mc-option {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .mc-option label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            background: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 40px;
+            transition: 0.1s;
+            font-size: 0.73rem;
+            border: 1px solid #e9edf2;
+        }
+        .mc-option input {
+            margin: 0;
+            accent-color: var(--accent);
+        }
+        .drag-drop-area {
+            margin-bottom: 20px;
+        }
+        .question-drag-row {
+            background: #ffffff;
+            border-radius: 18px;
+            margin-bottom: 14px;
+            padding: 12px 15px;
+            border: 1px solid #eef2f8;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .question-stem {
+            flex: 1;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: #1f3e48;
+        }
+        .drop-zone {
+            min-width: 240px;
+            background: #f4f9fe;
+            border: 2px dashed #b9cfdf;
+            border-radius: 40px;
+            padding: 6px 16px;
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #2c6e5c;
+            transition: all 0.1s;
+            cursor: pointer;
+        }
+        .drop-zone.drag-over {
+            background: #e0f0ea;
+            border-color: var(--accent);
+        }
+        .drop-zone.has-value {
+            background: #eef5f2;
+            border: 2px solid var(--accent);
+            color: #1e5a48;
+        }
+        .drag-options-container {
+            background: #f0f5fc;
+            border-radius: 28px;
+            padding: 16px 18px;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+        .drag-options-title {
+            font-weight: 700;
+            font-size: 0.7rem;
+            margin-bottom: 12px;
+            color: #1f3e48;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .drag-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .drag-option {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 16px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #dce5ed;
+            cursor: grab;
+            transition: 0.1s;
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .drag-option:active {
+            cursor: grabbing;
+        }
+        .drag-option.dragging {
+            opacity: 0.5;
+        }
+        .instruction-text {
+            background: #f0f4fa;
+            padding: 10px;
+            border-radius: 18px;
+            margin-bottom: 14px;
+            font-size: 0.7rem;
+            line-height: 1.4;
+        }
+        .question-block {
+            margin-bottom: 18px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 12px;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 0.75rem;
+            margin-bottom: 8px;
+        }
+        .yn-radio-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+        .yn-radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 32px;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 44px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 12px;
+            box-shadow: 0 2px 6px rgba(44,156,110,0.2);
+        }
+        .btn-submit:hover {
+            background: #1e5a48;
+            transform: scale(0.98);
+        }
+        .score-area {
+            background: linear-gradient(105deg, #1f3e48, #17323b);
+            border-radius: 40px;
+            padding: 10px 18px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .reset-quiz {
+            background: rgba(255,255,245,0.2);
+            border: none;
+            color: white;
+            border-radius: 40px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: rgba(255,255,245,0.35);
+        }
+        .explanation-box {
+            background: #eef2f9;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            line-height: 1.45;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .clear-drop {
+            font-size: 0.6rem;
+            background: none;
+            border: none;
+            color: #8aa9bc;
+            margin-left: 8px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        @media (max-width: 950px) {
+            body { overflow: auto; height: auto; }
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; }
+            .drop-zone { min-width: 180px; }
+        }
+        b, strong {
+            color: #1a4b5e;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE (Pacific navigation) -->
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-ship"></i> Pacific navigation and voyaging<br><span style="font-size:0.85rem; font-style:italic;">How people migrated to the Pacific islands</span></h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-book-open"></i> Cambridge IELTS style | Migration & navigation</span>
+            </div>
+        </div>
+        <p>The many tiny islands of the Pacific Ocean had no human population until ancestors of today's islanders sailed from Southeast Asia in ocean-going canoes approximately 2,000 years ago. At the present time, the debate continues about exactly how they migrated such vast distances across the ocean, without any of the modern technologies we take for granted.</p>
+        <p>Although the romantic vision of some early twentieth-century writers of fleets of heroic navigators simultaneously setting sail had come to be considered by later investigators to be exaggerated, no considered assessment of Pacific voyaging was forthcoming until 1956 when the American historian <b>Andrew Sharp</b> published his research. Sharp challenged the 'heroic vision' by asserting that the expertise of the navigators was limited, and that the settlement of the islands was not systematic, being more dependent on good fortune by drifting canoes. Sharp's theory was widely challenged, and deservedly so. If nothing else, however, it did spark renewed interest in the topic and precipitated valuable new research.</p>
+        <p>Since the 1960s a wealth of investigations has been conducted, and most of them, thankfully, have been of the 'non-armchair' variety. While it would be wrong to denigrate all 'armchair' research - that based on an examination of available published materials - it has turned out that so little progress had been made in the area of Pacific voyaging because most writers relied on the same old sources - travelers' journals or missionary narratives compiled by unskilled observers. After Sharp, this began to change, and researchers conducted most of their investigations not in libraries, but in the field.</p>
+        <p>In 1965, <b>David Lewis</b>, a physician and experienced yachtsman, set to work using his own unique philosophy: he took the yacht he had owned for many years and navigated through the islands in order to contact those men who still find their way at sea using traditional methods. He then accompanied these men, in their traditional canoes, on test voyages from which all modern instruments were banished from sight, though Lewis secretly used them to confirm the navigator's calculations. His most famous such voyage was a return trip of around 1,000 nautical miles between two islands in mid‑ocean. Far from drifting, as proposed by Sharp, Lewis found that ancient navigators would have known which course to steer by memorizing which stars rose and set in certain positions along the horizon and this gave them fixed directions by which to steer their boats.</p>
+        <p>The geographer <b>Edwin Doran</b> followed a quite different approach. He was interested in obtaining exact data on canoe sailing performance, and to that end employed the latest electronic instrumentation. Doran travelled on board traditional sailing canoes in some of the most remote parts of the Pacific, all the while using his instruments to record canoe speeds in different wind strengths - from gales to calms - the angle canoes could sail relative to the wind. In the process, he provided the first really precise attributes of traditional sailing canoes.</p>
+        <p>A further contribution was made by <b>Steven Horvath</b>. As a physiologist, Horvath's interest was not in navigation techniques or in canoes, but in the physical capabilities of the men themselves. By adapting standard physiological techniques, Horvath was able to calculate the energy expenditure required to paddle canoes of this sort at times when there was no wind to fill the sails, or when the wind was contrary. He concluded that paddles, or perhaps long oars, could indeed have propelled for long distances what were primarily sailing vessels.</p>
+        <p>Finally, a team led by <b>Wall Garrard</b> conducted important research, in this case by making investigations while remaining safely in the laboratory. Wall Garrard's unusual method was to use the findings of linguists who had studied the languages of the Pacific islands, many of which are remarkably similar although the islands where they are spoken are sometimes thousands of kilometres apart. Clever adaptation of computer simulation techniques pioneered in other disciplines allowed him to produce convincing models suggesting the migrations were indeed systematic, but not simultaneous. Wall Garrard proposed the migrations should be seen not as a single journey made by a massed fleet of canoes, but as a series of ever more ambitious voyages, each pushing further into the unknown ocean.</p>
+        <p>What do we learn about Pacific navigation and voyaging from this research? Quite correctly, none of the researchers tried to use their findings to prove one theory or another; experiments such as these cannot categorically confirm or negate a hypothesis. The strength of this research lay in the range of methodologies employed. When we splice together these findings we can propose that traditional navigators used a variety of canoe types, sources of water and navigation techniques, and it was this adaptability which was their greatest accomplishment. These navigators observed the conditions prevailing at sea at the time a voyage was made and altered their techniques accordingly. Furthermore, the canoes of the navigators were not drifting helplessly at sea but were most likely part of a systematic migration; as such, the Pacific peoples were able to view the ocean as an avenue, not a barrier, to communication before any other race on Earth. Finally, one unexpected but most welcome consequence of this research has been a renaissance in the practice of traditional voyaging. In some groups of islands in the Pacific today young people are resurrecting the skills of their ancestors, when a few decades ago it seemed they would be lost forever.</p>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 14</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container">
+            <!-- QUESTIONS 27–31 YES/NO/NOT GIVEN -->
+            <div class="quiz-card">
+                <div class="section-title">📌 Questions 27–31</div>
+                <div class="instruction-text">
+                    Do the following statements agree with the claims of the writer?<br>
+                    Write <strong>YES</strong> / <strong>NO</strong> / <strong>NOT GIVEN</strong>.
+                </div>
+                <div id="yn-questions">
+                    <div class="question-block"><div class="question-text"><strong>27.</strong> The Pacific islands were uninhabited when migrants arrived by sea from Southeast Asia.</div><div class="yn-radio-group" data-q="27"><label><input type="radio" name="q27" value="YES"> Yes</label><label><input type="radio" name="q27" value="NO"> No</label><label><input type="radio" name="q27" value="NOT GIVEN"> Not Given</label></div><div id="exp-27" class="explanation-box"></div></div>
+                    <div class="question-block"><div class="question-text"><strong>28.</strong> Andrew Sharp was the first person to write about the migrants to islanders.</div><div class="yn-radio-group" data-q="28"><label><input type="radio" name="q28" value="YES"> Yes</label><label><input type="radio" name="q28" value="NO"> No</label><label><input type="radio" name="q28" value="NOT GIVEN"> Not Given</label></div><div id="exp-28" class="explanation-box"></div></div>
+                    <div class="question-block"><div class="question-text"><strong>29.</strong> Andrew Sharp believed migratory voyages were based more on luck than skill.</div><div class="yn-radio-group" data-q="29"><label><input type="radio" name="q29" value="YES"> Yes</label><label><input type="radio" name="q29" value="NO"> No</label><label><input type="radio" name="q29" value="NOT GIVEN"> Not Given</label></div><div id="exp-29" class="explanation-box"></div></div>
+                    <div class="question-block"><div class="question-text"><strong>30.</strong> Despite being controversial, Andrew Sharp's research had positive results.</div><div class="yn-radio-group" data-q="30"><label><input type="radio" name="q30" value="YES"> Yes</label><label><input type="radio" name="q30" value="NO"> No</label><label><input type="radio" name="q30" value="NOT GIVEN"> Not Given</label></div><div id="exp-30" class="explanation-box"></div></div>
+                    <div class="question-block"><div class="question-text"><strong>31.</strong> Edwin Doran disagreed with the findings of Lewis's research.</div><div class="yn-radio-group" data-q="31"><label><input type="radio" name="q31" value="YES"> Yes</label><label><input type="radio" name="q31" value="NO"> No</label><label><input type="radio" name="q31" value="NOT GIVEN"> Not Given</label></div><div id="exp-31" class="explanation-box"></div></div>
+                </div>
+            </div>
+
+            <!-- QUESTIONS 32–36 Multiple Choice -->
+            <div class="quiz-card">
+                <div class="section-title">🔍 Questions 32–36</div>
+                <div class="instruction-text">Choose the correct letter <strong>A, B, C or D</strong>.</div>
+                <div class="question-block"><div class="question-text"><strong>32.</strong> David Lewis's research was different because</div><div class="mc-option"><label><input type="radio" name="q32" value="A"> A. he observed traditional navigators at work</label><label><input type="radio" name="q32" value="B"> B. he conducted test voyages using his own yacht</label><label><input type="radio" name="q32" value="C"> C. he carried no modern instruments on test voyages</label><label><input type="radio" name="q32" value="D"> D. he spoke the same language as the islanders he sailed with</label></div><div id="exp-32" class="explanation-box"></div></div>
+                <div class="question-block"><div class="question-text"><strong>33.</strong> What did David Lewis's research discover about traditional navigators?</div><div class="mc-option"><label><input type="radio" name="q33" value="A"> A. they used the sun and moon to find their position</label><label><input type="radio" name="q33" value="B"> B. they could not sail further than about 1,000 nautical miles</label><label><input type="radio" name="q33" value="C"> C. they knew which direction they were sailing in</label><label><input type="radio" name="q33" value="D"> D. they were able to drift for long distances</label></div><div id="exp-33" class="explanation-box"></div></div>
+                <div class="question-block"><div class="question-text"><strong>34.</strong> What are we told about Edwin Doran's research?</div><div class="mc-option"><label><input type="radio" name="q34" value="A"> A. data were collected after the canoes had returned to land</label><label><input type="radio" name="q34" value="B"> B. canoe characteristics were recorded using modern instruments</label><label><input type="radio" name="q34" value="C"> C. research was conducted in the most densely populated regions</label><label><input type="radio" name="q34" value="D"> D. navigators were not allowed to see the instruments Doran used</label></div><div id="exp-34" class="explanation-box"></div></div>
+                <div class="question-block"><div class="question-text"><strong>35.</strong> Which of the following did Steven Horvath discover during his research?</div><div class="mc-option"><label><input type="radio" name="q35" value="A"> A. Canoe design was less important than human strength</label><label><input type="radio" name="q35" value="B"> B. New research methods had to be developed for use in canoes</label><label><input type="radio" name="q35" value="C"> C. Navigators became very tired on the longest voyages</label><label><input type="radio" name="q35" value="D"> D. Human energy may have been used to assist sailing canoes</label></div><div id="exp-35" class="explanation-box"></div></div>
+                <div class="question-block"><div class="question-text"><strong>36.</strong> What is the writer's opinion of P Wall Garrard's research?</div><div class="mc-option"><label><input type="radio" name="q36" value="A"> A. He is disappointed it was conducted in the laboratory</label><label><input type="radio" name="q36" value="B"> B. He is impressed by the originality of the techniques used</label><label><input type="radio" name="q36" value="C"> C. He is surprised it was used to help linguists with their research</label><label><input type="radio" name="q36" value="D"> D. He is concerned that the islands studied are long distances apart</label></div><div id="exp-36" class="explanation-box"></div></div>
+            </div>
+
+            <!-- QUESTIONS 37–40 DRAG & DROP Sentence endings -->
+            <div class="quiz-card">
+                <div class="section-title">🔗 Questions 37–40</div>
+                <div class="instruction-text"><i class="fas fa-arrows-alt"></i> <strong>Drag and drop</strong> the correct ending (A–F) into each box. Each option can be used <strong>only once</strong>.</div>
+                <div class="drag-drop-area" id="dragDropArea">
+                    <div class="question-drag-row" data-qid="37"><div class="question-stem"><strong>37.</strong> One limitation in the information produced by all of this research is that it</div><div class="drop-zone" data-for="37" data-value="">⬅️ Drag answer here</div></div>
+                    <div class="question-drag-row" data-qid="38"><div class="question-stem"><strong>38.</strong> The best thing about this type of research</div><div class="drop-zone" data-for="38" data-value="">⬅️ Drag answer here</div></div>
+                    <div class="question-drag-row" data-qid="39"><div class="question-stem"><strong>39.</strong> The most important achievement of traditional navigators</div><div class="drop-zone" data-for="39" data-value="">⬅️ Drag answer here</div></div>
+                    <div class="question-drag-row" data-qid="40"><div class="question-stem"><strong>40.</strong> The migration of people from Asia to the Pacific</div><div class="drop-zone" data-for="40" data-value="">⬅️ Drag answer here</div></div>
+                </div>
+                <div class="drag-options-container">
+                    <div class="drag-options-title"><i class="fas fa-grip-vertical"></i> Options (A–F) – drag each (each can be used once):</div>
+                    <div class="drag-options" id="dragOptions">
+                        <div class="drag-option" draggable="true" data-value="A" data-text="A. was the variety of experimental techniques used">A. was the variety of experimental techniques used</div>
+                        <div class="drag-option" draggable="true" data-value="B" data-text="B. was not of interest to young islanders today">B. was not of interest to young islanders today</div>
+                        <div class="drag-option" draggable="true" data-value="C" data-text="C. was not conclusive evidence in support of a single theory">C. was not conclusive evidence in support of a single theory</div>
+                        <div class="drag-option" draggable="true" data-value="D" data-text="D. was being able to change their practices when necessary">D. was being able to change their practices when necessary</div>
+                        <div class="drag-option" draggable="true" data-value="E" data-text="E. was the first time humans intentionally crossed an ocean">E. was the first time humans intentionally crossed an ocean</div>
+                        <div class="drag-option" draggable="true" data-value="F" data-text="F. was the speed with which it was conducted">F. was the speed with which it was conducted</div>
+                    </div>
+                </div>
+                <div id="exp-matching" class="explanation-box"></div>
+            </div>
+
+            <button id="submitBtn" class="btn-submit">✅ Check Answers & Show Explanations</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // CORRECT ANSWERS based on passage
+    const CORRECT = {
+        q27: "YES", q28: "NO", q29: "YES", q30: "YES", q31: "NOT GIVEN",
+        q32: "A", q33: "C", q34: "B", q35: "D", q36: "B",
+        q37: "C", q38: "A", q39: "D", q40: "E"
+    };
+
+    let submitted = false;
+    let usedValues = new Set();
+
+    function updateUsedValues() {
+        usedValues.clear();
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            const val = zone.getAttribute('data-value');
+            if (val && val !== "") usedValues.add(val);
+        });
+    }
+
+    function clearDropZone(zone) {
+        if (submitted) return;
+        const oldVal = zone.getAttribute('data-value');
+        if (oldVal) usedValues.delete(oldVal);
+        zone.innerHTML = '⬅️ Drag answer here';
+        zone.setAttribute('data-value', '');
+        zone.classList.remove('has-value');
+        updateUsedValues();
+    }
+
+    function setDropZone(zone, letter, fullText) {
+        if (usedValues.has(letter) && zone.getAttribute('data-value') !== letter) {
+            alert(`Option ${letter} is already used for another question. Each answer can be used only once.`);
+            return false;
+        }
+        const oldVal = zone.getAttribute('data-value');
+        if (oldVal && oldVal !== letter) usedValues.delete(oldVal);
+        zone.innerHTML = `<strong>${letter}</strong> · ${fullText.substring(3)} <button class="clear-drop" title="Clear">✖</button>`;
+        zone.setAttribute('data-value', letter);
+        zone.classList.add('has-value');
+        usedValues.add(letter);
+        const clearBtn = zone.querySelector('.clear-drop');
+        if (clearBtn) clearBtn.addEventListener('click', (e) => { e.stopPropagation(); if (!submitted) clearDropZone(zone); });
+        return true;
+    }
+
+    function initDragDrop() {
+        const draggables = document.querySelectorAll('.drag-option');
+        const dropZones = document.querySelectorAll('.drop-zone');
+        draggables.forEach(drag => {
+            drag.addEventListener('dragstart', e => { if(submitted) { e.preventDefault(); return false; } draggedItem = this; e.dataTransfer.setData('text/plain', JSON.stringify({ value: drag.getAttribute('data-value'), text: drag.innerText })); e.dataTransfer.effectAllowed = 'copy'; drag.classList.add('dragging'); });
+            drag.addEventListener('dragend', e => { drag.classList.remove('dragging'); document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over')); });
+        });
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+            zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+            zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('drag-over'); if(submitted) return; let data; try{ data = JSON.parse(e.dataTransfer.getData('text/plain')); }catch(err){return;} if(data) setDropZone(zone, data.value, data.text); });
+        });
+        updateUsedValues();
+    }
+
+    function getDragAnswer(qNumber) { const zone = document.querySelector(`.drop-zone[data-for="${qNumber}"]`); return zone ? zone.getAttribute('data-value') || "" : ""; }
+    function getRadioValue(name) { const radio = document.querySelector(`input[name="${name}"]:checked`); return radio ? radio.value : ""; }
+
+    function collectAnswers() {
+        return {
+            q27: getRadioValue("q27"), q28: getRadioValue("q28"), q29: getRadioValue("q29"), q30: getRadioValue("q30"), q31: getRadioValue("q31"),
+            q32: getRadioValue("q32"), q33: getRadioValue("q33"), q34: getRadioValue("q34"), q35: getRadioValue("q35"), q36: getRadioValue("q36"),
+            q37: getDragAnswer(37), q38: getDragAnswer(38), q39: getDragAnswer(39), q40: getDragAnswer(40)
+        };
+    }
+
+    function getExplanation(qNum, userAns, correctAns) {
+        const texts = {
+            27: "Paragraph 1 states Pacific islands had 'no human population' until ancestors sailed from SE Asia → YES.", 28: "Earlier writers described romantic vision; Sharp was first to give 'considered assessment', but not first to write → NO.", 29: "Sharp said settlement depended on 'good fortune by drifting canoes' → luck over skill → YES.", 30: "Theory was challenged but 'sparked renewed interest... valuable new research' → YES.", 31: "Doran took different approach but passage never says he disagreed with Lewis → NOT GIVEN.",
+            32: "Lewis accompanied traditional navigators on canoes and observed their methods → A correct.", 33: "Lewis found they memorised star positions giving fixed directions → knew direction → C.", 34: "Doran used 'latest electronic instrumentation' to record canoe attributes → B.", 35: "Horvath: paddles/oars could propel sailing vessels → human energy assisted → D.", 36: "Writer praises 'clever adaptation of computer simulation' → impressed by originality → B.",
+            37: "Last paragraph: experiments cannot confirm/negate hypothesis → not conclusive → C.", 38: "Strength lay in 'range of methodologies' → variety of techniques → A.", 39: "Greatest accomplishment = adaptability → changed practices when necessary → D.", 40: "Pacific peoples viewed ocean as avenue for communication before any other race → first intentional ocean crossing → E."
+        };
+        let status = (userAns === correctAns) ? "✅ Correct" : "❌ Incorrect";
+        let userDisplay = userAns || "(not answered)";
+        return `<strong>${status}</strong><br>Your: ${userDisplay} | Correct: ${correctAns}<br><br>📖 ${texts[qNum]}`;
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        const user = collectAnswers();
+        let totalScore = 0;
+        for (let i=27; i<=31; i++) { let q=`q${i}`; if(user[q] === CORRECT[q]) totalScore++; document.getElementById(`exp-${i}`).innerHTML = getExplanation(i, user[q], CORRECT[q]); document.getElementById(`exp-${i}`).classList.add("show"); }
+        for (let i=32; i<=36; i++) { let q=`q${i}`; if(user[q] === CORRECT[q]) totalScore++; document.getElementById(`exp-${i}`).innerHTML = getExplanation(i, user[q], CORRECT[q]); document.getElementById(`exp-${i}`).classList.add("show"); }
+        let matchHtml = `<strong>📌 Sentence matching (37–40) results</strong><br>`;
+        for (let i=37; i<=40; i++) { let q=`q${i}`; let isOk = (user[q] === CORRECT[q]); if(isOk) totalScore++; matchHtml += `<p><strong>${i}.</strong> Your: ${user[q]||'none'} → ${isOk ? '✓ Correct' : '✗ Wrong (correct: '+CORRECT[q]+')'}</p>`; }
+        matchHtml += `<div style="margin-top:8px;">💡 Explanations: 37(C) not conclusive; 38(A) variety of techniques; 39(D) adapt practices; 40(E) first intentional ocean crossing.</div>`;
+        const matchDiv = document.getElementById("exp-matching"); if(matchDiv) { matchDiv.innerHTML = matchHtml; matchDiv.classList.add("show"); }
+        document.getElementById("scoreDisplay").innerText = `${totalScore} / 14`;
+        document.querySelectorAll('input[type="radio"], .drag-option, .drop-zone, .clear-drop, .btn-submit').forEach(el => { if(el.id !== "resetQuizBtn") { if(el.classList && el.classList.contains('drag-option')) el.setAttribute('draggable', 'false'); el.disabled = true; } });
+        submitted = true;
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        for(let i=27;i<=36;i++) { document.querySelectorAll(`input[name="q${i}"]`).forEach(r=>r.checked=false); let exp=document.getElementById(`exp-${i}`); if(exp) exp.classList.remove("show"); }
+        document.querySelectorAll('.drop-zone').forEach(zone => { zone.innerHTML = '⬅️ Drag answer here'; zone.setAttribute('data-value',''); zone.classList.remove('has-value'); });
+        usedValues.clear(); updateUsedValues();
+        const matchExp = document.getElementById("exp-matching"); if(matchExp) matchExp.classList.remove("show");
+        document.querySelectorAll('.drag-option').forEach(el => { el.setAttribute('draggable','true'); el.disabled=false; });
+        document.querySelectorAll('.drop-zone, input[type="radio"]').forEach(el=>el.disabled=false);
+        document.getElementById("submitBtn").disabled=false;
+        document.getElementById("scoreDisplay").innerText = "0 / 14";
+    }
+
+    window.addEventListener('DOMContentLoaded', () => { initDragDrop(); document.getElementById("submitBtn")?.addEventListener("click", evaluateQuiz); document.getElementById("resetQuizBtn")?.addEventListener("click", resetQuiz); });
+</script>
+</body>
+</html>
